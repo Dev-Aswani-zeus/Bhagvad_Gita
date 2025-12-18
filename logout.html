@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Logout - Bhagavad Gita Website</title>
+    <link rel="stylesheet" href="logout.css"> 
+</head>
+<body>
+
+    <div class="login-container">
+        <div class="login-box">
+            <button class="close-btn" onclick="closeModal()">×</button>
+            <h2 class="log">Logout</h2>
+            <p>You have successfully logged out.</p>
+            <button class="d3" onclick="redirectToLogin()">Go to Login</button>
+        </div>
+    </div>
+
+    <script>
+        function closeModal() {
+            window.location.href = 'index.html';  // Redirect to homepage or any other page
+        }
+
+        function redirectToLogin() {
+            window.location.href = 'login.html';  // Redirect to the login page
+        }
+    </script>
+
+</body>
+</html>

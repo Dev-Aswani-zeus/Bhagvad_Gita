@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bhagavad Gita Quiz</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="performance.css">
+    <link rel="stylesheet" href="link.css">
+
+    <div class="auth-links">
+        <a href="login.html">Login</a> | <a href="signup.html">Sign Up</a> | <a href="logout.html">Logout</a>
+    </div>
+</head>
+<body>
+    <header>
+    </header>
+    <header>
+        <h1>Peformance Evaluator</h1>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="chapters.html">Chapters</a></li>
+        <li><a href="search.html">Search</a></li>
+        <li><a href="quiz.html">Quiz</a></li>
+        <li><a href="performance.html">Performance</a></li>
+
+    </ul>
+    </nav>
+  </header>
+    <body>
+        <div class="performance-container">
+            <h2>User Performance</h2>
+            <div class="stats">
+                <div class="stat-item">
+                    <h3>Total Correct Answers</h3>
+                    <p id="total-correct"></p>
+                </div>
+                <div class="stat-item">
+                    <h3>Total Incorrect Answers</h3>
+                    <p id="total-incorrect"></p>
+                </div>
+                <div class="stat-item">
+                    <h3>Total Score</h3>
+                    <p id="total-score"></p>
+                </div>
+                <div class="stat-item">
+                    <h3>Total Questions Attempted</h3>
+                    <p id="total-questions"></p>
+                </div>
+                <div class="stat-item">
+                    <h3>Accuracy</h3>
+                    <p id="accuracy"></p>
+                </div>
+                <div class="stat-item">
+                    <h3>Last Active</h3>
+                    <p id="last-active"></p>
+                </div>
+            </div>
+        </div>
+    </body>    
+    <script>
+        function fetchPerformance() {
+            fetch("performance.php")
+                .then(response => response.json())
+                .then(data => {
+                    document.getElementById("total-correct").innerText = data.total_correct;
+                    document.getElementById("total-incorrect").innerText = data.total_incorrect;
+                    document.getElementById("total-score").innerText = data.total_score;
+                    document.getElementById("total-questions").innerText = data.total_questions;
+                    document.getElementById("accuracy").innerText = data.accuracy;
+                    document.getElementById("total-time-spent").innerText = data.total_time_spent;
+                    document.getElementById("last-active").innerText = data.last_active;
+                })
+                .catch(error => console.error("Error fetching performance:", error));
+        }
+
+        // Fetch performance on page load
+        fetchPerformance();
+    </script>
+    
+    
+    <footer>
+        <p>&copy; 2025 Bhagavad Gita Website. All rights reserved.</p>
+    </footer>
+</body>
+</html>
+
+
+

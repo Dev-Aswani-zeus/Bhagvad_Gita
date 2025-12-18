@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bhagavad Gita - Home</title>
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="link.css">
+  <link rel="stylesheet" href="explanation.css">
+
+</head>
+<div class="auth-links">
+  <a href="login.html">Login</a> | <a href="signup.html">Sign Up</a> | <a href="logout.html">Logout</a>
+</div>
+
+<body>
+  <title>Bhagavad Gita Verses</title>
+    <script>
+        function loadVerses() {
+            fetch('getVerses.php')  // Fetch data from PHP script
+                .then(response => response.json())
+                .then(data => {
+                    let verseContainer = document.getElementById('verses');
+                    verseContainer.innerHTML = '';
+
+                    data.forEach(verse => {
+                        let div = document.createElement('div');
+                        div.classList.add('verse');
+                        div.innerHTML = `
+                            <h3>Chapter ${verse.chapter_id}, Verse ${verse.verse_number}</h3>
+                            <p><b>Sanskrit:</b> ${verse.sanskrit_text}</p>
+                            <p><b>Hindi:</b> ${verse.hindi_translation}</p>
+                            <p><b>English:</b> ${verse.english_translation}</p>
+                        `;
+                        verseContainer.appendChild(div);
+                    });
+                })
+                .catch(error => console.error('Error:', error));
+        }
+    </script>
+  <!-- Header Section -->
+  <header>
+  </header>
+  <header>
+    <h1>Welcome to the Bhagavad Gita</h1>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="chapters.html">Chapters</a></li>
+        <li><a href="search.html">Search</a></li>
+        <li><a href="quiz.html">Quiz</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Main Content Section -->
+  <main>
+    <!-- Introduction Section -->
+    <section class="intro">
+      <!-- Photos on the Left -->
+      <div class="photos-left">
+        <div class="image-container">
+          <img src="images/th (2).jpeg" alt="Krishna and Arjuna" class="hover-image">
+          <div class="tooltip">📖 
+            This image symbolizes a pivotal moment in the Bhagavad Gita, where Lord Krishna imparts divine wisdom to Arjuna on the battlefield of Kurukshetra.<br>
+            *Krishna’s Guidance – Krishna, as the divine charioteer, is raising His hand, symbolizing spiritual knowledge and duty (Dharma).<br>
+            *Arjuna’s Dilemma – Arjuna, kneeling, represents doubt and moral conflict about fighting in the war.<br>
+            *Chariot & Horses – The chariot signifies the body, while the horses represent the senses, which need to be controlled through wisdom.<br>
+            *Celestial Background – The light in the sky symbolizes divine intervention and the eternal truth revealed in the Gita.</div>
+      </div> 
+      <div class="image-container">
+        <img src="images/th (3).jpeg" alt="Lord Krishna" class="hover-image">
+        <div class="tooltip">📖 This image symbolizes a key moment from the Hindu epic Mahabharata, where Lord Krishna is guiding Arjuna on the battlefield of Kurukshetra. This moment is significant as it represents the Bhagavad Gita's teachings, where Krishna imparts wisdom about duty (dharma), righteousness, and selfless action.<br>
+          *Divine guidance: Krishna as the charioteer symbolizes the higher self or wisdom guiding Arjuna (the warrior) through moral dilemmas.<br>
+          *Duty and righteousness: Arjuna represents the struggling human soul, facing internal and external battles.<br>
+          *Spiritual awakening: The battlefield signifies life’s challenges, and Krishna’s teachings encourage one to act without attachment to results.</div>
+    </div> 
+    <div class="image-container">
+      <img src="images/th (4).jpeg" alt="Bhagavad Gita" class="hover-image">
+      <div class="tooltip">📖 This image symbolizes the spiritual wisdom of the Bhagavad Gita, where Lord Krishna imparts divine knowledge to Arjuna on the battlefield of Kurukshetra. The quote emphasizes detachment from material possessions as a path to inner peace, a core teaching of the Gita.<br>
+        *Krishna as the Charioteer: Represents divine guidance, wisdom, and the higher self leading Arjuna.<br>
+        *Arjuna as the Warrior: Symbolizes every individual struggling with doubts, duty, and morality in life.<br>
+        *The Battlefield (Kurukshetra): Represents life’s challenges and inner conflicts.<br>
+        *The Chariot and Horses: Symbolize the body and senses, which must be controlled through wisdom and discipline.<br>
+        <br>Meaning of the Quote:<br>
+        Material attachments create suffering and restlessness.<br>
+        True peace comes from detachment and focusing on higher, spiritual truths.<br>
+        One must perform duties selflessly, without being bound by desires.</div>
+  </div> 
+      </div> 
+      
+
+         <!-- Introduction Text on the Right -->
+        <div class="intro-text">
+            <h2>Introduction to the Bhagavad Gita</h2>
+            <p>
+             The <strong>Bhagavad Gita</strong>, often referred to as the <em>Gita</em>, is a 700-verse Hindu scripture that is part of the epic <strong>Mahabharata</strong>. It is a sacred text of the Hindu religion and is considered one of the most important spiritual classics in the world. The Gita is set in a narrative framework of a dialogue between <strong>Prince Arjuna</strong> and his guide and charioteer, <strong>Lord Krishna</strong>.
+            </p>
+            <p>
+             The context of the Gita is the <strong>Kurukshetra War</strong>, a great battle between two factions of a royal family: the <strong>Pandavas</strong> and the <strong>Kauravas</strong>. Arjuna, a Pandava prince, is filled with doubt and moral dilemma on the battlefield, as he is reluctant to fight against his own kin, teachers, and friends. In this moment of crisis, he turns to Krishna for guidance.
+            </p>
+            <p>
+             The teachings of Krishna in the Gita encompass various paths to spiritual realization, including:
+            </p>
+            <ul>
+            <li><strong>Karma Yoga</strong>: The path of selfless action.</li>
+            <li><strong>Jnana Yoga</strong>: The path of knowledge and wisdom.</li>                
+            <li><strong>Bhakti Yoga</strong>: The path of devotion and love for God.</li>
+            </ul>
+            <p>
+            The Gita addresses profound concepts such as:
+            </p>
+            <ul>
+            <li><strong>Dharma</strong>: Duty and righteousness.</li>
+            <li><strong>Atman</strong>: The eternal soul.</li>
+            <li><strong>Moksha</strong>: Liberation from the cycle of birth and death.</li>
+            </ul>
+            <p>
+            The Bhagavad Gita is not just a religious text but also a philosophical guide that provides insights into life, spirituality, and the pursuit of truth. It teaches the importance of performing one's duty without attachment to the results, cultivating a balanced mind, and surrendering to the divine will.
+            </p>
+            <p>
+            The Gita's timeless wisdom has inspired countless individuals, including great thinkers like <strong>Mahatma Gandhi</strong>, <strong>Albert Einstein</strong>, and <strong>Ralph Waldo Emerson</strong>. It continues to be a source of inspiration and guidance for people around the world.
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer Section -->
+  <footer>
+    <p>&copy; 2025 Bhagavad Gita Website. All rights reserved.</p>
+  </footer>
+  <script src="index.js"></script>
+</body>
+</html>

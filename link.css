@@ -1,0 +1,20 @@
+.auth-links {
+    position: absolute;
+    top: 10px;
+    right: 20px;
+    font-size: 16px;
+    
+  }
+  
+  .auth-links a {
+    color: white; /* Change as per your theme */
+    text-decoration: none;
+    margin: 0 8px;
+    transition: color 0.3s ease-in-out;
+  }
+  
+  .auth-links a:hover {
+    color: #FFD700; /* Gold color on hover */
+    text-decoration: underline;
+  }
+  

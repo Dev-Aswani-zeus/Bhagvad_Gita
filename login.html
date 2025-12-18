@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Bhagavad Gita Website</title>
+    <link rel="stylesheet" href="login.css">
+
+</head>
+<body>
+
+    <div class="login-container">
+        <div class="login-box">
+            <button class="close-btn" onclick="closeModal()">×</button>
+            <h2 class="log">Login</h2>
+            <form action="login.php" method="POST">
+                <div class="d1">
+                    <label for="username">Username</label>
+                    <input type="text" placeholder = "Enter your name" class="design" name="username" required>
+                </div>
+                <div class="d1">
+                    <label for="password">Password</label>
+                    <input type="password" placeholder = "Enter Password "class="design" name="password" required>
+                </div>
+                <button type="submit" class="d3">Login</button>
+            </form>
+            <p>Don't have an account? <a href="signup.html" class="d4">Sign Up</a></p>
+        </div>
+    </div>
+    <script>
+            function validateLogin() {
+                let email = document.forms["loginForm"]["email"].value;
+                let password = document.forms["loginForm"]["password"].value;
+            
+                // Check empty
+                if (email.trim() === "" || password.trim() === "") {
+                    alert("Please fill all fields!");
+                    return false;
+                }
+            
+                // Simple Email format check
+                let emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailPattern.test(email)) {
+                    alert("Please enter a valid email!");
+                    return false;
+                }
+            
+                // Password minimum length check
+                if (password.length < 6) {
+                    alert("Password must be at least 6 characters!");
+                    return false;
+                }
+            
+                return true; // Allow form submission
+            }
+        function closeModal() {
+            window.location.href = 'index.html';  // Or any other page you want to redirect to
+        }
+    </script>
+</body>
+</html>

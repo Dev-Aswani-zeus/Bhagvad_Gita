@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Search - Bhagavad Gita</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="link.css">
+  <link rel="stylesheet" href="search.css">
+
+  <div class="auth-links">
+    <a href="login.html">Login</a> | <a href="signup.html">Sign Up</a> | <a href="logout.html">Logout</a>
+  </div>
+</head>
+
+<body>
+  <!-- Header Section -->
+   <header>
+  </header>
+  <header>
+        <h1>Search the Bhagavad Gita</h1>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="chapters.html">Chapters</a></li>
+        <li><a href="search.html">Search</a></li>
+        <li><a href="quiz.html">Quiz</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Main Content Section -->
+  <main>
+    <!-- Search Bar -->
+      <div class="image-container">
+        <img src="images/th (5).jpeg" alt="Krishna and Arjuna" class="hover-image">
+        <div class="tooltip">📖 This image depicts Krishna breaking his vow during the Kurukshetra war.
+        Krishna had promised not to wield any weapon, but when Bhishma Pitamah was causing great destruction, Krishna, out of intense love for Arjuna, lifted a chariot wheel as a weapon.
+        Symbolizes: Divine intervention, devotion, and breaking rules for Dharma (righteousness).</div>
+    </div>
+    <div class="image-container">
+        <img src="images/th (6).jpeg" alt="Krishna and Arjuna" class="hover-image">
+        <div class="tooltip">📖 This is one of the most famous depictions of the Bhagavad Gita, where Krishna is giving spiritual wisdom to a hesitant Arjuna.
+Arjuna, confused about his duty in the war, receives guidance from Krishna, explaining the nature of duty (dharma), detachment, and devotion.
+Symbolizes: Karma Yoga (selfless action), wisdom, and righteousness.
+</div>
+    </div>
+    <div class="image-container">
+      <img src="images/th (7).jpeg" alt="Krishna and Arjuna" class="hover-image">
+      <div class="tooltip">📖 Here, Krishna is shown in his universal (Vishwaroop) form, revealing to Arjuna that he is the Supreme Being controlling the universe.
+        The multi-armed, cosmic depiction represents Krishna’s infinite power, time, and destruction of evil.
+        Symbolizes: The transient nature of life, divine power, and surrender to God’s will.
+    </div>        
+    </div> 
+    <div class="image-container">
+      <img src="images/th (8).jpeg" alt="Krishna and Arjuna" class="hover-image">
+      <div class="tooltip">📖 This shows Krishna and Arjuna blowing their conch shells (Panchajanya and Devadatta) before the battle begins.
+        It marks the beginning of the great war, representing the call to righteousness and action.
+        Symbolizes: Courage, the announcement of Dharma, and divine energy before battle.
+    </div>
+    </div>
+   
+    <div class="input-container">
+      <br>
+      <input type="number" id="chapter" placeholder="Enter Chapter Number">
+      <input type="number" id="verse" placeholder="Enter Verse Number">
+      <select id="language">
+          <option value="sanskrit">Sanskrit</option>
+          <option value="hindi">Hindi</option>
+          <option value="english">English</option>
+      </select>
+      <button onclick="fetchVerse()">Verse</button>
+      </div>
+    <!-- Search Results -->
+    <section class="search-results">
+      <h1>Search Results</h1>
+      <div id="resultsContainer">
+        <div id="result"></div>
+        <!-- Search results will be dynamically inserted here -->
+        <div id="verses"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer Section -->
+
+
+  <!-- JavaScript for Search Functionality -->   
+  <script>
+    async function fetchVerse() {
+        let chapter = document.getElementById("chapter").value;
+        let verse = document.getElementById("verse").value;
+        let language = document.getElementById("language").value;
+
+        let response = await fetch(`http://localhost/gita/get_verses.php?chapter=${chapter}&verse=${verse}&language=${language}`);
+        let data = await response.json();
+
+        if (data.error) {
+            document.getElementById("result").innerHTML = `<p style="color:red;">${data.error}</p>`;
+        } else {
+            document.getElementById("result").innerHTML = `<h3>Chapter ${data.chapter_number}, Verse ${data.verse_number}</h3>
+                                                           <p><b>Translation:</b> ${data.translation}</p>`;
+        }
+    }
+</script>
+
+
+    <footer>
+      <p>&copy; 2025 Bhagavad Gita Website. All rights reserved.</p>
+    </footer>
+</body>
+</html>

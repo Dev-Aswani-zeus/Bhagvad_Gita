@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Sign In</title>
+    <link rel="stylesheet" href="signup.css">
+</head>
+<body>
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Sign Up - Bhagavad Gita Website</title>
+        <link rel="stylesheet" href="login.css"> <!-- Reusing the same CSS -->
+    </head>
+    <body>
+    
+        <div class="register-container">
+            <div class="register-box">
+                <button class="close" onclick="closeModal()">×</button>
+                <h2 class="log">Sign Up</h2>
+                <form action="signup.php" method="POST">
+                    <div class="d1">
+                        <label for="username">Username</label>
+                        <input type="text" placeholder = "Enter your name" class="design" name="username" pattern="^[a-zA-Z0-9]+$" title="Username can only contain letters and numbers." required>
+                    </div>
+                    <div class="d1">
+                        <label for="email">Email</label>
+                        <input type="email" class="design" placeholder = "Enter your email" name="email"title=" E-mail should contain @" required>
+                    </div>
+                    <div class="d1">
+                        <label for="password">Password</label>
+                        <input type="password" class="design" placeholder = "Enter password" name="password" title="Password must be at least 8 characters long, contain a number and a special character." required>
+                    </div>
+                    <div class="d1">
+                        <label for="confirm_password">Confirm Password</label>
+                        <input type="password" class="design" name="confirm_password" placeholder="Enter Password" required>
+                    </div>
+                    <button type="submit" class="d3">Sign Up</button>
+                </form>
+            </body>
+            </html>
+                <p>Already have an account? <a href="login.html" class="d4">Login </a></p>
+            </div>
+        </div>
+    
+        <script>        
+            function closeModal() {
+                window.location.href = 'index.html';  // Redirect to homepage or any other page
+            }
+        </script>
+    </body>
+    </html>    
+</body>
+</html>

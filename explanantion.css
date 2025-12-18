@@ -1,0 +1,26 @@
+.image-container {
+    display: grid;
+    width: 300px; /* Adjust as needed */
+}
+
+.image-container img {
+    grid-area: 1 / 1; /* Places the image in the first grid cell */
+    width: 100%;
+    height: auto;
+}
+
+.overlay {
+    grid-area: 1 / 1; /* Places the overlay in the same cell as the image */
+    background: rgba(0, 0, 0, 0.7); /* Semi-transparent background */
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    opacity: 0; /* Start fully transparent */
+    transition: opacity 0.3s ease; /* Smooth fade effect */
+}
+
+.image-container:hover .overlay {
+    opacity: 1; /* Fully visible on hover */
+}

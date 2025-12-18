@@ -1,0 +1,16 @@
+.back-button {
+    display: inline-block;
+    text-decoration: none;
+    color: #333;
+    font-size: 18px;
+    background-color: #d8a0a4; /* Mint Palette */
+    padding: 10px 15px;
+    border-radius: 5px;
+    border: none;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.back-button:hover {
+    background-color: #bc7676;
+}
